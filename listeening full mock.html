@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IELTS CDI Listening Practice - Test 4</title>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-tertiary: #e9ecef;
+      --text-primary: #212529;
+      --text-secondary: #6c757d;
+      --text-muted: #868e96;
+      --border-color: #dee2e6;
+      --accent-color: #007bff;
+      --accent-hover: #0056b3;
+      --success-color: #28a745;
+      --error-color: #dc3545;
+      --warning-color: #ffc107;
+      --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #1a1a1a;
+      --bg-secondary: #2d2d2d;
+      --bg-tertiary: #404040;
+      --text-primary: #ffffff;
+      --text-secondary: #b3b3b3;
+      --text-muted: #888888;
+      --border-color: #404040;
+      --accent-color: #4dabf7;
+      --accent-hover: #339af0;
+      --success-color: #51cf66;
+      --error-color: #ff6b6b;
+      --warning-color: #ffd43b;
+      --shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      font-family: 'Courier New', monospace;
+    }
+
+    .telegram-link {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .telegram-link .subtitle {
+      display: block;
+      font-weight: 400;
+      font-size: .8rem;
+      color: var(--text-secondary);
+    }
+
+    .theme-toggle {
+      border: 0;
+      background: transparent;
+      border-radius: 50%;
+      padding: .5rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .sun-icon {
+      display: block;
+    }
+
+    .moon-icon {
+      display: none;
+    }
+
+    [data-theme="dark"] .sun-icon {
+      display: none;
+    }
+
+    [data-theme="dark"] .moon-icon {
+      display: block;
+    }
+
+    .audio-player-container {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: .75rem;
+      align-items: center;
+      padding: .75rem 1rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .player-btn {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-color);
+      color: #fff;
+      cursor: pointer;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .player-btn:hover {
+      transform: scale(1.05);
+      background: var(--accent-hover);
+    }
+
+    .progress-container {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    #progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg-tertiary);
+      appearance: none;
+      outline: none;
+    }
+
+    #progress-bar::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      cursor: pointer;
+    }
+
+    #progress-bar::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      border: 0;
+      cursor: pointer;
+    }
+
+    .time {
+      font-family: 'Courier New', monospace;
+      font-size: .9rem;
+      color: var(--text-secondary);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    #volume-slider {
+      width: 90px;
+      height: 4px;
+      background: var(--bg-tertiary);
+      border-radius: 2px;
+      appearance: none;
+    }
+
+    #volume-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      cursor: pointer;
+    }
+
+    #volume-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      border: 0;
+      cursor: pointer;
+    }
+
+    .speed {
+      position: relative;
+    }
+
+    .speed-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      min-width: 80px;
+      z-index: 50;
+    }
+
+    .speed-menu div {
+      padding: .4rem .6rem;
+      cursor: pointer;
+    }
+
+    .speed-menu div:hover {
+      background: var(--bg-secondary);
+    }
+
+    .audio-label {
+      font-size: .85rem;
+      color: var(--text-secondary);
+    }
+
+    .audio-col {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      justify-content: flex-end;
+    }
+
+    .main-container {
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .part-header {
+      margin-bottom: 1rem;
+      padding-bottom: .75rem;
+      border-bottom: 2px solid var(--accent-color);
+    }
+
+    .part-header p {
+      margin-bottom: .25rem;
+    }
+
+    .questions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .question {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .question .question-title {
+      margin-bottom: .5rem;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    .question .desc {
+      margin-bottom: .75rem;
+    }
+
+    .info-box {
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+      padding: .75rem;
+      margin-bottom: .5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: .5rem;
+    }
+
+    .grid .item {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: .5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border-color);
+      padding: .6rem;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--bg-tertiary);
+    }
+
+    .answer-input {
+      background: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      padding: .4rem .5rem;
+      min-width: 60px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+      font-size: 1rem;
+    }
+
+    .answer-input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, .12);
+    }
+
+    .letter-input {
+      width: 48px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .radio-group,
+    .checkbox-group {
+      display: grid;
+      gap: .4rem;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      cursor: pointer;
+      padding: .35rem;
+      border-radius: 6px;
+    }
+
+    .radio-group label:hover,
+    .checkbox-group label:hover {
+      background: var(--bg-tertiary);
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-color);
+    }
+
+    .nav-row {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+      padding: .6rem;
+      overflow-x: auto;
+      z-index: 20;
+    }
+
+    .footer__questionWrapper {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      min-width: max-content;
+    }
+
+    .footer__questionNo {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: .35rem .6rem;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    .footer__questionNo.selected,
+    .footer__questionNo:hover {
+      background: var(--accent-color);
+      color: #fff;
+      border-color: var(--accent-color);
+    }
+
+    .footer__subquestionWrapper {
+      display: flex;
+      gap: .25rem;
+      flex-wrap: wrap;
+    }
+
+    .subQuestion {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .subQuestion:hover {
+      background: var(--accent-color);
+      color: #fff;
+      border-color: var(--accent-color);
+    }
+
+    .subQuestion.active {
+      background: var(--success-color);
+      color: #fff;
+      border-color: var(--success-color);
+    }
+
+    .footer__deliverButton {
+      margin-left: auto;
+      background: var(--success-color);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: .6rem 1rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .footer__deliverButton:hover {
+      background: #218838;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      width: min(640px, 96vw);
+      max-height: 86vh;
+      overflow: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header h2 {
+      color: var(--accent-color);
+    }
+
+    .modal-body {
+      padding: 1rem;
+    }
+
+    .modal-close-btn {
+      background: transparent;
+      border: 0;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .result-section {
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      padding: .75rem;
+      margin-bottom: .6rem;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .4rem .5rem;
+      border-radius: 6px;
+    }
+
+    .result-item.correct {
+      background: rgba(40, 167, 69, .1);
+      color: var(--success-color);
+    }
+
+    .result-item.incorrect {
+      background: rgba(220, 53, 69, .1);
+      color: var(--error-color);
+    }
+
+    .transcripts {
+      display: none;
+      padding: 1rem;
+    }
+
+    .transcripts .title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: .5rem;
+    }
+
+    .transcript {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .answer-key {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: .75rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .audio-player-container {
+        grid-template-columns: 40px 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .audio-col {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+      }
+
+      .telegram-link .subtitle {
+        display: none;
+      }
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="timer-container"><span class="timer-display">60:00</span></div>
+    <a href="https://t.me/cdieltslibrary" target="_blank" class="telegram-link">CD IELTS LIBRARY<span
+        class="subtitle">CD formatdagi sifatli testlar</span></a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <circle cx="12" cy="12" r="5" />
+        <path
+          d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+      </svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+    </button>
+  </header>
+
+  <section class="audio-player-container">
+    <button id="play-pause-btn" class="player-btn" aria-label="Play/Pause">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </button>
+    <div class="progress-container">
+      <span id="current-time" class="time">0:00</span>
+      <input type="range" id="progress-bar" value="0" step="1" />
+      <span id="total-duration" class="time">0:00</span>
+    </div>
+    <div class="audio-col">
+      <span id="current-audio-label" class="audio-label">Audio: Part 1</span>
+      <div class="controls">
+        <div class="volume">
+          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1" aria-label="Volume slider" />
+        </div>
+        <div class="speed">
+          <button id="speed-btn" class="player-btn"
+            style="width:auto;height:auto;border-radius:6px;padding:.35rem .6rem;">1x</button>
+          <div id="speed-options" class="speed-menu hidden" role="listbox" aria-label="Playback speed">
+            <div data-speed="0.75">0.75x</div>
+            <div data-speed="1">1x</div>
+            <div data-speed="1.25">1.25x</div>
+            <div data-speed="1.5">1.5x</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-container">
+    <div class="panel">
+      <div id="part-1" class="question-part">
+        <div class="part-header">
+          <p><strong>SECTION 1</strong></p>
+          <p>Questions 1 - 10</p>
+        </div>
+        <div class="questions">
+          <div class="question">
+            <div class="question-title">Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.</div>
+            <div class="desc"><strong>Rented Property Information About a House</strong></div>
+            <div class="info-box">Available date: <strong>1.</strong> <input id="q1" class="answer-input"
+                placeholder="1" aria-label="Q1" /></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Prices</th>
+                  <th>Facilities</th>
+                  <th>Utilities & Other</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    - Rent: $<input id="q2" class="answer-input" placeholder="2" aria-label="Q2" /> per month<br />
+                    - Deposit: $1500<br />
+                    - <strong>3.</strong> <input id="q3" class="answer-input" placeholder="3" aria-label="Q3" />: $15
+                  </td>
+                  <td>
+                    - 3 bedroom and 2 bathrooms<br />
+                    - A remodeled <strong>4.</strong> <input id="q4" class="answer-input" placeholder="4"
+                      aria-label="Q4" /><br />
+                    - No <strong>5.</strong> <input id="q5" class="answer-input" placeholder="5"
+                      aria-label="Q5" /><br />
+                    - A <strong>6.</strong> <input id="q6" class="answer-input" placeholder="6" aria-label="Q6" /> with
+                    a work area
+                  </td>
+                  <td>
+                    - The landlord provides landscaping; tenants must <strong>7.</strong> <input id="q7"
+                      class="answer-input" placeholder="7" aria-label="Q7" /> the grass.<br />
+                    - Tenants pay $15 for trash and <strong>8.</strong> <input id="q8" class="answer-input"
+                      placeholder="8" aria-label="Q8" /> service.<br />
+                    - Tenants pay electricity, water, and gas bills.<br />
+                    - No central air conditioning, but there is a <strong>9.</strong> <input id="q9"
+                      class="answer-input" placeholder="9" aria-label="Q9" /> conditioning unit.<br />
+                    - Name of landlord: Sam <strong>10.</strong> <input id="q10" class="answer-input" placeholder="10"
+                      aria-label="Q10" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="part-2" class="question-part hidden">
+        <div class="part-header">
+          <p><strong>SECTION 2</strong></p>
+          <p>Questions 11 - 16</p>
+        </div>
+        <div class="questions">
+          <div class="question">
+            <div class="question-title">Choose the correct letter, A, B, or C.</div>
+            <div class="single-choice">
+              <p><strong>11.</strong> When does the riding in the park open?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q11" value="A" /> A) 9:00 am</label>
+                <label><input type="radio" name="q11" value="B" /> B) 9:30 am</label>
+                <label><input type="radio" name="q11" value="C" /> C) 10:00 am</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>12.</strong> How much does a Family-fast-line Track ticket cost if you book online?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q12" value="A" /> A) £78</label>
+                <label><input type="radio" name="q12" value="B" /> B) £95</label>
+                <label><input type="radio" name="q12" value="C" /> C) £113</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>13.</strong> What is suggested when you plan to go to the lake in the park?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q13" value="A" /> A) Take a camera</label>
+                <label><input type="radio" name="q13" value="B" /> B) Go there in summer</label>
+                <label><input type="radio" name="q13" value="C" /> C) Take waterproof clothes</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>14.</strong> What is special about the rollercoaster bike?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q14" value="A" /> A) It uses special materials</label>
+                <label><input type="radio" name="q14" value="B" /> B) It is the most exciting activity</label>
+                <label><input type="radio" name="q14" value="C" /> C) It is designed for families</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>15.</strong> What should they bring to the resort?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q15" value="A" /> A) Food for the picnic</label>
+                <label><input type="radio" name="q15" value="B" /> B) Cameras</label>
+                <label><input type="radio" name="q15" value="C" /> C) Bottled water</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>16.</strong> What activity is recommended toward the end of a day trip?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q16" value="A" /> A) Watching fireworks</label>
+                <label><input type="radio" name="q16" value="B" /> B) Going fishing</label>
+                <label><input type="radio" name="q16" value="C" /> C) Joining the circus</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="part-header" style="margin-top:.5rem;">
+            <p>Questions 17 - 20</p>
+          </div>
+          <div class="question">
+            <div class="question-title">Write the correct letter (A–G) for each activity.</div>
+            <div class="desc">17. Cowboy Show: <input id="q17" class="answer-input letter-input" maxlength="1"
+                aria-label="Q17" /></div>
+            <div class="desc">18. Driving School Ride: <input id="q18" class="answer-input letter-input" maxlength="1"
+                aria-label="Q18" /></div>
+            <div class="desc">19. Rollercoaster Jumping: <input id="q19" class="answer-input letter-input" maxlength="1"
+                aria-label="Q19" /></div>
+            <div class="desc">20. Magic Show: <input id="q20" class="answer-input letter-input" maxlength="1"
+                aria-label="Q20" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="part-3" class="question-part hidden">
+        <div class="part-header">
+          <p><strong>SECTION 3</strong></p>
+          <p>Questions 21 - 30</p>
+        </div>
+        <div class="questions">
+          <div class="question">
+            <div class="question-title">Choose the correct letter, A, B, or C.</div>
+            <div class="single-choice">
+              <p><strong>21.</strong> Which TWO aspects should people just graduating from secondary schools emphasise?
+              </p>
+              <div class="radio-group">
+                <label><input type="radio" name="q21" value="A" /> A) A degree of motivation</label>
+                <label><input type="radio" name="q21" value="B" /> B) Practical experience</label>
+                <label><input type="radio" name="q21" value="C" /> C) Eagerness to learn</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>22.</strong> Which of the following is also emphasised?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q22" value="A" /> A) A degree of motivation</label>
+                <label><input type="radio" name="q22" value="D" /> D) Educational qualifications</label>
+                <label><input type="radio" name="q22" value="C" /> C) Eagerness to learn</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-title">Choose the correct letter, A, B, C, D or E.</div>
+            <div class="single-choice">
+              <p><strong>23.</strong> Which is mentioned about women returning to work after raising children?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q23" value="A" /> A) They have limited working time</label>
+                <label><input type="radio" name="q23" value="C" /> C) They are very mature</label>
+                <label><input type="radio" name="q23" value="D" /> D) They lack confidence</label>
+                <label><input type="radio" name="q23" value="E" /> E) They have difficulty readjusting</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>24.</strong> Which is also mentioned?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q24" value="A" /> A) Limited time</label>
+                <label><input type="radio" name="q24" value="E" /> E) Difficulty readjusting</label>
+                <label><input type="radio" name="q24" value="B" /> B) More expensive to retrain</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-title">Which TWO types of people do employers avoid hiring?</div>
+            <div class="single-choice">
+              <p><strong>25.</strong></p>
+              <div class="radio-group">
+                <label><input type="radio" name="q25" value="A" /> A) Worked for a rival company</label>
+                <label><input type="radio" name="q25" value="C" /> C) Were sacked by a previous company</label>
+                <label><input type="radio" name="q25" value="D" /> D) Unemployed for a long time</label>
+                <label><input type="radio" name="q25" value="E" /> E) Quit because unsuitable</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>26.</strong></p>
+              <div class="radio-group">
+                <label><input type="radio" name="q26" value="A" /> A) Worked for a rival company</label>
+                <label><input type="radio" name="q26" value="C" /> C) Were sacked by a previous company</label>
+                <label><input type="radio" name="q26" value="D" /> D) Unemployed for a long time</label>
+                <label><input type="radio" name="q26" value="E" /> E) Quit because unsuitable</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-title">Choose THREE letters, A–G. Reasons employers avoid hiring retrenched workers?
+            </div>
+            <div class="desc">Enter one letter for each question.</div>
+            <div class="grid">
+              <div class="item"><strong>A</strong> Lack of experience relevant to new industries</div>
+              <div class="item"><strong>B</strong> Higher costs of employment</div>
+              <div class="item"><strong>C</strong> Comparatively old age</div>
+              <div class="item"><strong>D</strong> Lack of work experience</div>
+              <div class="item"><strong>E</strong> Difficulty of retraining</div>
+              <div class="item"><strong>F</strong> Reputation of previous company</div>
+              <div class="item"><strong>G</strong> Previous skills are useless</div>
+            </div>
+            <div style="margin-top:.5rem;">
+              <p><strong>27.</strong> <input id="q27" class="answer-input letter-input" maxlength="1"
+                  aria-label="Q27" /></p>
+              <p><strong>28.</strong> <input id="q28" class="answer-input letter-input" maxlength="1"
+                  aria-label="Q28" /></p>
+              <p><strong>29.</strong> <input id="q29" class="answer-input letter-input" maxlength="1"
+                  aria-label="Q29" /></p>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-title">30.</div>
+            <div class="desc">Short answer: <input id="q30" class="answer-input" placeholder="30" aria-label="Q30" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="part-4" class="question-part hidden">
+        <div class="part-header">
+          <p><strong>SECTION 4</strong></p>
+          <p>Questions 31 - 40</p>
+        </div>
+        <div class="questions">
+          <div class="question">
+            <div class="question-title">Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.</div>
+            <div class="desc"><strong>Organic Farming</strong></div>
+            <div class="grid">
+              <div class="item">Advantages:
+                <div>- Organic farming is <strong>31.</strong> <input id="q31" class="answer-input" aria-label="Q31" />
+                </div>
+                <div>- It can boost the <strong>32.</strong> <input id="q32" class="answer-input" aria-label="Q32" /> of
+                  organic food products</div>
+                <div>- It can save necessary <strong>33.</strong> <input id="q33" class="answer-input"
+                    aria-label="Q33" /> for producing pesticides and fertilisers</div>
+              </div>
+              <div class="item">Comparison with Traditional Farming:
+                <div>- <strong>34.</strong> <input id="q34" class="answer-input" aria-label="Q34" />, which double in
+                  number, may attack organic vegetables.</div>
+                <div>- Production of organic vegetables such as tomatoes and <strong>35.</strong> <input id="q35"
+                    class="answer-input" aria-label="Q35" /> is 40% lower.</div>
+                <div>- Winter weed production is <strong>36.</strong> <input id="q36" class="answer-input"
+                    aria-label="Q36" /> lower than it used to be.</div>
+                <div>- Production of organic products for animals including organic <strong>37.</strong> <input id="q37"
+                    class="answer-input" aria-label="Q37" /> keeps the same.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-title">Choose the correct letter, A, B, or C.</div>
+            <div class="single-choice">
+              <p><strong>38.</strong> What happened to organic farming in India?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q38" value="A" /> A) Yields increased</label>
+                <label><input type="radio" name="q38" value="B" /> B) Farmers were reluctant to accept it</label>
+                <label><input type="radio" name="q38" value="C" /> C) Farmers could apply it successfully by following
+                  instructions</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>39.</strong> Conclusion in international organic farming review focuses on:</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q39" value="A" /> A) Whether people are interested in organic
+                  farming</label>
+                <label><input type="radio" name="q39" value="B" /> B) Comparing methods across countries</label>
+                <label><input type="radio" name="q39" value="C" /> C) Whether organic farming is beneficial to
+                  wildlife</label>
+              </div>
+            </div>
+            <div class="single-choice">
+              <p><strong>40.</strong> According to the speaker, what is the main advantage of organic farming?</p>
+              <div class="radio-group">
+                <label><input type="radio" name="q40" value="A" /> A) It depends on consumers</label>
+                <label><input type="radio" name="q40" value="B" /> B) Produce more nutritional value</label>
+                <label><input type="radio" name="q40" value="C" /> C) Protect the environment</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    Transcripts & Answer Key (hidden until after submission)
+    <section id="transcripts-section" class="transcripts panel">
+      <div class="title">Transcripts (shown after submission)</div>
+
+      <div class="transcript">
+        <h3>Part 1 Transcript</h3>
+        <p>
+          Test 4. This is the IELTS listening test. You will hear a number of different recordings
+          and you will have to answer questions on what you hear. There will be time for you to read
+          the instructions and questions and you will have a chance to check your work. All the
+          recordings will be played once only. The test is in four parts. At the end of the test,
+          you will be given ten minutes to transfer your answers to the answer sheet. Now turn to part
+          one.
+          Part one. You will hear a student calling a landlord to rent a house. First, you have
+          some time to look at questions one to six.
+          Now listen carefully and answer questions one to six.
+          Hello. Oh hello. I wanted to inquire about the house you are going to let out. Is it
+          still available? Yes. May I ask what you heard about it? Was it in an advert? Right.
+          It was. Okay. What do you want to know? Well, I am going to share the house with two friends.
+          We have been staying on campus but we are going to graduate so we need to find a house
+          as soon as possible. Anyway, could you tell me the exact date when you can move in?
+          Well, the contract with my current tenant is due next week on May the 3rd and I need
+          a day to clean and check the things in the house. So I think the house will be ready
+          on the 5th of May. Is that okay? Yes, that will be fine. And what we are most concerned
+          about is the rent. We would like something around $500 a month for each of us. But we
+          could go up to $600 if we have to. But we can't go beyond that. You are lucky. The rent will
+          be $1700 in total which is within your budget. You'll need to pay monthly to me by cash or
+          credit card. I don't mind. And you'll have to pay me $1,500 as a deposit before you move
+          in. The deposit is as insurance in case you break something. Okay, that's reasonable.
+          Oh, I nearly forgot. One important thing is that you'll be required to provide a credit
+          check to guarantee your ability to pay the rent every month. This will charge you $15.
+          No problem. How about the facilities? First, there are three bedrooms combined with
+          two bathrooms. Then there is a shared kitchen which was refurbished several months ago.
+          By the way, do you cook yourselves? Yeah, we like cooking. Do we have to buy our own
+          cookers? Basic facilities for cooking are available. But if you want a dishwasher, I'm
+          sorry it needs to be added later. I think the basic facilities are enough for us. Is
+          there any place we can park as one of my friends has a private car? Yes. There is a garage
+          which not only provides space for your car but also has a special section where you can
+          do some of your work. It's very quiet for you to concentrate. It sounds so special.
+          2. Olimjon Shokirov .
+          Before you hear the rest of the conversation, you have some time to look at questions 7-10.
+          Now listen and answer questions 7-10. There are some other utilities I have to tell
+          you. There is a garden in front of the house in which you will find some interesting plants
+          and beautiful flowers. Do we have to take care of these plants and flowers? Well, you don't
+          have to worry about that. There will be a professional gardener to do the landscaping
+          in the garden regularly. But you do need to help water the grass once a week. Is it a
+          problem for you? Of course not. We'd like to do that. Another thing is in this district
+          every household is arranged with a cleaner responsible for cleaning up the rubbish and
+          recycling but this service will cost you $15 every month. What other bills do we have to
+          pay? Bills for electricity, water and gas will also be covered by yourselves. Okay, one
+          more question. Is air conditioning available in the house? If you mean central air conditioning,
+          I'm afraid there isn't at the moment but each room has a conditioning unit which is
+          installed on the window. That will be fine. Anyway, I think it's a good place to live
+          in. Can we go and see the house please? Yes, of course. May I have your name and phone
+          number? Yes, I'm Sam Dresler. That's S-A-M-D-R-E-W-S-L-E-R. Okay, Sam Dresler, I've got that down.
+          And my phone number is 6753-457-1. Thank you very much. I'll contact you after discussing
+          it with my two friends. No problem. Bye. Bye.
+          It is the end of part one. You now have one minute to check your answers to part one
+        </p>
+      </div>
+
+      <div class="transcript">
+        <h3>Part 2 Transcript</h3>
+        <p>
+          Part 2. You will hear an introduction to a theme park in Fonz City. First, you have
+          some time to look at questions 11 to 16.
+          Now, listen carefully and answer questions 11 to 16.
+          Welcome to our radio program travel with me. Today, I'll recommend you a fantastic place.
+          It's the theme park in Fonz City. It has been awarded the most popular tourist attraction
+          in the city, so just follow me to find something interesting there. The park opens at 9.30
+          every morning. For the first activity, I definitely advise you shouldn't miss the riding in
+          the park. The actual riding begins at 10am, but I suggest you arrive a little earlier
+          before the opening time, otherwise there might be a long wait. And how much, you may ask,
+          does an entrance ticket cost? Well, there are two types of tickets, basic tickets and
+          family fast-line track ticket. You can either buy a ticket at the ticket office near the
+          main entrance to the park or reserve from the official website in advance. The latter
+          is preferable as it always offers a discount. For example, the original price for a basic
+          ticket is Â£89, but if you buy it online, it only costs Â£78. For the family fast-line
+          track ticket, you only have to pay Â£95 on the internet instead of its original price,
+          Â£113. Visiting the lake in the park is also a good choice. There is a new refreshment
+          room beside the lake, and the latest thing, it was only finished last month, is the splash
+          ride. It is a new area and pretty exciting. Forget about wearing waterproofs because he
+          will still get wet and don't take cameras either. As a result, I strongly advise that
+          the best time to visit the lake is in the hottest season, in case you catch a cold. Another
+          activity you'll find exciting is riding the roller coaster bike. I suggest families with
+          children go for a try, as it's always favoured by them. This roller coaster bike is different
+          from the normal one, in that it's made of wood, so it's lighter. The person who designed
+          it has won a special prize for innovation. For those who are not interested in these
+          exciting activities, there is a resort for you. You can sit there talking, relaxing or
+          taking photos. Please remember, this section is for a picnic, so you have to prepare your
+          own snacks. But don't worry about drinks, since free bottled water is available there.
+          Oh, one more thing is, it's better to take a picnic blanket to sit on. After the picnic,
+          if there is some time left, you can take part in some other interesting activities you like,
+          such as watching the circus or going fishing. At the end of the one day trip, there is a
+          special event for you, the firework display. You'll enjoy a spectacular show in the sky.
+          Everyone is cheering. I think it's a must for you, with a perfect ending of the day.
+          4. Olimjon Shokirov .
+          Before you hear the rest of the talk, you have some time to look at questions 17 to 20.
+          Now listen and answer questions 17 to 20.
+          Ok, that was something about the most basic information, and now here's some more practical
+          information about four popular activities on the brochure of the theme park, because some
+          people want to know whether they're worth trying. Well, let's first look at the cowboy
+          show. It's a dance show by a group of boys wearing cowboy boots and hats. What they perform
+          tells the stories of cowboy's life. Rest assured that you don't need to queue for hours to
+          get in. So, please come and enjoy it. Then there is the driving school ride. In this
+          activity you can try a variety of vehicles, but please note that this one is only for
+          those below 1.2 metres. The staff will measure your height at the entrance. Parents can just
+          have a rest on the chair and watch their kids playing. You don't have to be worried about
+          safety as everyone is guided by a coach throughout the process. As to roller coaster jumping,
+          it is the scariest activity as you will experience the vertical dropping, so it might be a good
+          choice for those who like extreme sports. Of course, children are not allowed to join
+          in. The last one is the magic show. I'm sure you'll be attracted by the charm of the magician.
+          You can hear the audience burst into applause throughout the show. Please promise me don't
+          leave early, because just as horror stories won't tell you until the end, there is something
+          unexpected waiting for you. I'm sure you won't regret it. Okay, that's all I want to recommend
+          to you today. If you want to know about more fascinating tourist attractions, please wait
+          for our program next week. Bye.
+          That is the end of part two. You now have 30 seconds to check your answers to part two.
+        </p>
+      </div>
+
+      <div class="transcript">
+        <h3>Part 3 Transcript</h3>
+        <p>
+          Part 3. You will hear a student called Sansa discussing the job market and employers hiring
+          strategies with her tutor. First, you have some time to look at questions 21-26.
+          For today's session, we're going to look at the job market and employers hiring strategies.
+          It mainly takes great people to generate and execute efficient strategies and ideas. In
+          fact, a company's growth is strongly supported by its human resources. Therefore, we'll look
+          at the determining factors for recruitment, the traits of a successful applicant and the
+          possible reasons for rejection. First, let's take a look at the job market for students
+          who have just graduated from secondary schools. So, what should they focus on when applying
+          for a job? Is education the most important factor in recruitment?
+          Well, actually, the degree is not that important. It's not the only factor that personnel managers
+          take into consideration. Some employees, with years of work experience, still have a competitive
+          edge over fresh graduates with a higher educational degree. However, with neither an impressive
+          educational background nor practical experience, secondary school graduates should stress that
+          they have great enthusiasm for work. Employees who are interested in their job often work
+          hard and are willing to take more responsibilities.
+          What else should they highlight during a job interview?
+          Well, it is wise for them to demonstrate that they possess valuable characteristics such
+          as curiosity, willingness to learn new stuff and good interpersonal skills, companies favour
+          applicants who are easygoing and fitting quickly.
+          Right, but I guess things get harder for women to re-enter the workforce and reconnect after
+          raising children at home.
+          Absolutely. After taking an extended absence from work, women with young children have
+          to strike a good balance between work and family. Changes have to be made within the
+          family to ensure they have sufficient working hours. Apart from that, they are working with
+          totally new colleagues in an unfamiliar workplace. After even two or three years of absence,
+          they face challenges of rusty or obsolete skills. Even though they are quite confident in themselves,
+          they often find it hard to adapt to these changes. But on the other hand, many employers
+          find these mature women valuable assets in the workplace. They are excellent role models
+          for younger employees as being quite motivated and with strong work ethic.
+          Um, indeed, employers not only need qualified but also flexible and well-trained employees.
+          Given the experience, perspectives and stability, these women are offered unique opportunities
+          in today's workplace.
+          6. Olimjon Shokirov .
+          Yes, exactly.
+          So what kind of people do companies generally find unwelcoming? Will they consider candidates
+          from a rival company?
+          Well, actually, hiring employees from a competing firm is not a taboo. Highly skilled workers
+          are always welcomed no matter where they are from. What concerns employers the most is
+          how they left the previous company that they had worked for years. If they have been fired,
+          they must have done something wrong during the previous job.
+          What about people who remain unemployed for a considerable period of time?
+          Well, this type of employee isn't at the bottom of the employment list. The reason why they
+          remain unemployed is the key. Most companies cast doubts on applicants who left the jobs
+          simply because they didn't like the working hours or the worker signed.
+          Before you hear the rest of the discussion, you have some time to look at questions 27-30.
+          Now listen and answer questions 27-30.
+          Have you read any articles about worker retrenchment?
+          Yes. Worker retrenchment on a massive scale is sometimes introduced as one of the short-term
+          measures to resuscitate the industry through the reduction of overhead costs. Workers are
+          also laid off as companies restructure and reform. But what happens to these retrenched
+          workers afterwards? Is it easy for them to find another job?
+          Well, generally companies are reluctant to hire them.
+          Why is that? They must have plenty of work experience in the previous industry. Isn't
+          that a strength for them in the job market?
+          Actually, new industries are eager to hire experienced workers, but retrenched workers
+          know nothing about other industries, and it also costs employers more to retrain them.
+          They need training courses to acquire relevant skills and qualifications for a new career.
+          Our government is providing public training programs to help them identify their current
+          skills and acquire new skills to improve their career options. Isn't that right?
+          Yes, but retrenched workers are generally too old. They are less motivated and energised
+          at work. Companies thus prefer younger employees to them. They are also reluctant to adjust
+          and are unwilling to be retrained. Do retrench workers from companies with big
+          names have an advantage over other job applicants?
+          No. Employers today value skills more than where they're previously from.
+          Right. So, what are the most common factors of rejection during application?
+          7. Olimjon Shokirov .
+          Applicants are rejected mainly for three reasons. First, they have experience and skills that
+          are irrelevant to the industry. Even experienced workers may receive rejection
+          letters. Wearing appropriate clothes and how they look during an interview are key to a
+          successful interview. No matter how good their presentation skills are, a shirt with stains
+          or informal clothes like a pair of jeans only means the applicants aren't taking the interview
+          seriously.
+          Yes, during an interview formal dress is key to a good start and will inevitably affect
+          how people evaluate you later. What's the third factor? Let me guess, is it interpersonal
+          skills?
+          Yes. Companies are eager to hire people who can work well with others and fit in quickly.
+          It's difficult to work in an environment full of conflicts. Therefore, people who don't
+          get along well with others are often rejected.
+          I see.
+          That is the end of part three. You now have 30 seconds to check your answers to part three
+        </p>
+      </div>
+
+      <div class="transcript">
+        <h3>Part 4 Transcript</h3>
+        <p>
+          4. You will hear part of a lecture on organic farming. First, you have some time to look
+          at questions 31 to 40.
+          Now, listen carefully and answer questions 31 to 40.
+          Hi everyone, what I'm going to talk about today is organic farming. Let's first look
+          at what organic farming is. It can be defined as one or more systems of production which
+          don't use synthetic fertilizers, man-made pesticides, herbicides, antibiotics or livestock
+          feed additives to grow crops and raise animals. Virtually all organic farmers prefer to use
+          renewable resources and recycling to give what conventional farmers might consider waste
+          back to the soil of mother nature. From this, we can see organic farming is a sustainable
+          production system which is one of its advantages. Organic farmers use numerous techniques to
+          promote the quality of life of plants and animals within existing ecosystems and minimise
+          pollution that occurs with all conventional farming practices. Another benefit is that
+          with the increasing consumer demand for a healthier, more nutritionally balanced product,
+          the sales of organically produced food are promoted. According to the research, it has
+          become the fastest growing sector of agriculture and has shown an annual increase of at least
+          20% during the last six years. What's more, both chemical fertilizers and synthetic pesticides
+          consume non-renewable resources such as oil and coal, but the development of organic farming
+          can lower the demand for these fertilizers and pesticides, so it is conducive to the
+          conservation of essential energy. At the same time, it also can reduce industrial pollution
+          caused by the production of these chemical substances. Organic farming differs greatly
+          from the traditional one in a number of ways. Let's discuss it from the perspective of agricultural
+          biodiversity. Firstly, for instance, earthworms are an important indicator of soil fertility.
+          Studies have shown that the density and species number of earthworms in organically managed
+          soils are three times as high as those in conventional fields. Moreover, the biodiversity
+          in organic farming can also be reflected in the number of insects, which is twice as
+          many as those in traditional farms. This might be highly related to the fact that organic
+          vegetables are grown without any human-made pesticides making these vegetables more likely
+          to be damaged. The other main difference between organic and traditional farming lies in crop
+          yields, one of the biggest concerns of organic farmers. Organic farms, though possibly well
+          adapted for certain local environments, produce less food per unit of land. For example, organic
+          vegetables like tomatoes and potatoes yielded are 40% less than conventional ones. In addition,
+          research has also found the number of weeds produced in winter is about 90% at present,
+          9. Olimjon Shokirov .
+          which has decreased by 10% than before. However, lower crop yields in organic farming are still
+          inevitable at the moment. Anyway, organic farming is a new direction for agricultural
+          development. These days, a variety of organic products are cultivated not only for humans,
+          but also for animals, for example, organic grass. It is commonly used in organic farms
+          to feed cows. Because of the non-use of synthetic fertilizers or pesticides, it can protect cows
+          from diseases brought by large-scale breeding, thus ensuring the quality of raw milk. But
+          an interesting phenomenon is that its production has remained constant these years, which is
+          quite unique compared with other types of crops.
+          Research on organic farming has covered various aspects and involved many countries, according
+          to one study, organic farming was proposed in India in the early 1960s when it was faced
+          with acute shortages of food grains due to the ever-increasing population and natural disasters.
+          Although it could not be applied successfully at first, as farmers had been familiar with
+          conventional instructions, proponents of organic farming claimed that organic agriculture
+          emphasized biodiversity and effective soil management could enhance the capacity to mitigate
+          and even reverse the effects of climate change. So, India needed organic farming along with
+          modern scientific agriculture. The study shows that in 2016, India became the country with
+          the largest number of organic products, and the production of crops kept growing year on
+          year. Another international review about organic farming presents in the first part that people
+          today have become increasingly interested in organic food, and this opinion is quite
+          the same as that of other articles. But what impressed me most was the volume of the investigation
+          the author did in different countries. He conducted a survey in 99 countries, of which
+          66 are convinced that organic farming is beneficial to animals, while eight hold the opposite
+          opinion and the remaining 25 say it is inconclusive. Therefore, the last part of the review is
+          mainly talking about whether organic farming brings positive effects to animals. We can
+          see there are different views about the advantages of organic farming. Some may think it can
+          provide more nutritious and healthier food, others may say it can protect the natural environment
+          and benefit wildlife. However, as far as I am concerned, it is you, the ones who buy
+          organic products that will decide what they can bring to you because market demand determines
+          everything. Ok, that's all I want to say. Now, let's open it up for discussion.
+          That is the end of part 4. You now have one minute to check your answers to part 4.
+        </p>
+      </div>
+
+      <div class="answer-key">
+        <h3>Official Answer Key</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem;margin-top:.5rem;">
+          <div>
+            <strong>Section 1</strong>
+            <ol start="1">
+              <li>5TH MAY (accept MAY 5TH, 5 MAY, MAY 5)</li>
+              <li>1700</li>
+              <li>CREDIT CHECK</li>
+              <li>KITCHEN</li>
+              <li>DISHWASHER</li>
+              <li>GARAGE</li>
+              <li>WATER</li>
+              <li>RECYCLING</li>
+              <li>WINDOW</li>
+              <li>DRESSIER</li>
+            </ol>
+          </div>
+          <div>
+            <strong>Section 2</strong>
+            <ol start="11">
+              <li>C</li>
+              <li>B</li>
+              <li>B</li>
+              <li>A</li>
+              <li>A</li>
+              <li>A</li>
+              <li>A</li>
+              <li>C</li>
+              <li>F</li>
+              <li>G</li>
+            </ol>
+          </div>
+          <div>
+            <strong>Section 3</strong>
+            <ol start="21">
+              <li>A</li>
+              <li>C</li>
+              <li>C</li>
+              <li>E</li>
+              <li>C</li>
+              <li>E</li>
+              <li>A</li>
+              <li>C</li>
+              <li>E</li>
+              <li>CLOTHES</li>
+            </ol>
+          </div>
+          <div>
+            <strong>Section 4</strong>
+            <ol start="31">
+              <li>SUSTAINABLE</li>
+              <li>SALES</li>
+              <li>ENERGY</li>
+              <li>POTATOES</li>
+              <li>10% (accept TEN PERCENT, 10 PERCENT)</li>
+              <li>GRASS</li>
+              <li>GRASS</li>
+              <li>A</li>
+              <li>C</li>
+              <li>A</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  One audio element, we switch its src per part
+  <audio id="global-audio-player" class="hidden" preload="metadata">
+    <source id="audio-source" src="./AudioTrack 01.mp3" type="audio/mp3" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <nav class="nav-row" aria-label="Questions">
+    <div class="footer__questionWrapper">
+      <button role="tab" class="footer__questionNo selected" onclick="switchToPart(1)"><span>Section 1 <span
+            class="attemptedCount">0 of 10</span></span></button>
+      <div class="footer__subquestionWrapper">
+        <button class="subQuestion" onclick="goToQuestion(1)"><span>1</span></button>
+        <button class="subQuestion" onclick="goToQuestion(2)"><span>2</span></button>
+        <button class="subQuestion" onclick="goToQuestion(3)"><span>3</span></button>
+        <button class="subQuestion" onclick="goToQuestion(4)"><span>4</span></button>
+        <button class="subQuestion" onclick="goToQuestion(5)"><span>5</span></button>
+        <button class="subQuestion" onclick="goToQuestion(6)"><span>6</span></button>
+        <button class="subQuestion" onclick="goToQuestion(7)"><span>7</span></button>
+        <button class="subQuestion" onclick="goToQuestion(8)"><span>8</span></button>
+        <button class="subQuestion" onclick="goToQuestion(9)"><span>9</span></button>
+        <button class="subQuestion" onclick="goToQuestion(10)"><span>10</span></button>
+      </div>
+    </div>
+
+    <div class="footer__questionWrapper">
+      <button role="tab" class="footer__questionNo" onclick="switchToPart(2)"><span>Section 2 <span
+            class="attemptedCount">0 of 10</span></span></button>
+      <div class="footer__subquestionWrapper">
+        <button class="subQuestion" onclick="goToQuestion(11)"><span>11</span></button>
+        <button class="subQuestion" onclick="goToQuestion(12)"><span>12</span></button>
+        <button class="subQuestion" onclick="goToQuestion(13)"><span>13</span></button>
+        <button class="subQuestion" onclick="goToQuestion(14)"><span>14</span></button>
+        <button class="subQuestion" onclick="goToQuestion(15)"><span>15</span></button>
+        <button class="subQuestion" onclick="goToQuestion(16)"><span>16</span></button>
+        <button class="subQuestion" onclick="goToQuestion(17)"><span>17</span></button>
+        <button class="subQuestion" onclick="goToQuestion(18)"><span>18</span></button>
+        <button class="subQuestion" onclick="goToQuestion(19)"><span>19</span></button>
+        <button class="subQuestion" onclick="goToQuestion(20)"><span>20</span></button>
+      </div>
+    </div>
+
+    <div class="footer__questionWrapper">
+      <button role="tab" class="footer__questionNo" onclick="switchToPart(3)"><span>Section 3 <span
+            class="attemptedCount">0 of 10</span></span></button>
+      <div class="footer__subquestionWrapper">
+        <button class="subQuestion" onclick="goToQuestion(21)"><span>21</span></button>
+        <button class="subQuestion" onclick="goToQuestion(22)"><span>22</span></button>
+        <button class="subQuestion" onclick="goToQuestion(23)"><span>23</span></button>
+        <button class="subQuestion" onclick="goToQuestion(24)"><span>24</span></button>
+        <button class="subQuestion" onclick="goToQuestion(25)"><span>25</span></button>
+        <button class="subQuestion" onclick="goToQuestion(26)"><span>26</span></button>
+        <button class="subQuestion" onclick="goToQuestion(27)"><span>27</span></button>
+        <button class="subQuestion" onclick="goToQuestion(28)"><span>28</span></button>
+        <button class="subQuestion" onclick="goToQuestion(29)"><span>29</span></button>
+        <button class="subQuestion" onclick="goToQuestion(30)"><span>30</span></button>
+      </div>
+    </div>
+
+    <div class="footer__questionWrapper">
+      <button role="tab" class="footer__questionNo" onclick="switchToPart(4)"><span>Section 4 <span
+            class="attemptedCount">0 of 10</span></span></button>
+      <div class="footer__subquestionWrapper">
+        <button class="subQuestion" onclick="goToQuestion(31)"><span>31</span></button>
+        <button class="subQuestion" onclick="goToQuestion(32)"><span>32</span></button>
+        <button class="subQuestion" onclick="goToQuestion(33)"><span>33</span></button>
+        <button class="subQuestion" onclick="goToQuestion(34)"><span>34</span></button>
+        <button class="subQuestion" onclick="goToQuestion(35)"><span>35</span></button>
+        <button class="subQuestion" onclick="goToQuestion(36)"><span>36</span></button>
+        <button class="subQuestion" onclick="goToQuestion(37)"><span>37</span></button>
+        <button class="subQuestion" onclick="goToQuestion(38)"><span>38</span></button>
+        <button class="subQuestion" onclick="goToQuestion(39)"><span>39</span></button>
+        <button class="subQuestion" onclick="goToQuestion(40)"><span>40</span></button>
+      </div>
+    </div>
+
+    <button id="deliver-button" class="footer__deliverButton"><span>Check Answers</span></button>
+  </nav>
+
+  <div id="result-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Your Results</h2>
+        <button id="modal-close-button" class="modal-close-btn" aria-label="Close results">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="score-summary"></div>
+        <div id="result-details"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Audio per part - replace these paths with your real files
+    const partAudio = {
+      1: "./AudioTrack 01.mp3",
+      2: "./AudioTrack 02.mp3",
+      3: "./AudioTrack 03.mp3",
+      4: "./AudioTrack 04.mp3",
+    };
+
+    let currentPart = 1;
+    let totalParts = 4;
+    let audioPlayer = null;
+    let audioSourceEl = null;
+    let timer = null;
+    let timeRemaining = 60 * 60; // 60 minutes
+    let isPlaying = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      audioPlayer = document.getElementById('global-audio-player');
+      audioSourceEl = document.getElementById('audio-source');
+      loadTheme();
+      setupAudioPlayer();
+      setupUIEvents();
+      switchToPart(1);
+      startTimer();
+      updateAttemptedCounts();
+    });
+
+    function setupUIEvents() {
+      document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+
+      document.getElementById('play-pause-btn')?.addEventListener('click', togglePlayPause);
+      document.getElementById('progress-bar')?.addEventListener('input', seekAudio);
+      document.getElementById('volume-slider')?.addEventListener('input', changeVolume);
+
+      const speedBtn = document.getElementById('speed-btn');
+      const speedOptions = document.getElementById('speed-options');
+      speedBtn?.addEventListener('click', () => {
+        speedOptions?.classList.toggle('hidden');
+      });
+      speedOptions?.addEventListener('click', (e) => {
+        const sp = parseFloat(e.target.dataset.speed);
+        if (!isNaN(sp) && audioPlayer) {
+          audioPlayer.playbackRate = sp;
+          speedBtn.textContent = sp + "x";
+          speedOptions.classList.add('hidden');
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.speed')) speedOptions?.classList.add('hidden');
+      });
+
+      document.getElementById('deliver-button')?.addEventListener('click', checkAnswers);
+      document.getElementById('modal-close-button')?.addEventListener('click', closeModal);
+
+      // Track inputs for attempted status
+      document.querySelectorAll('.answer-input').forEach(i => i.addEventListener('input', updateAttemptedCounts));
+      document.querySelectorAll('input[type="radio"]').forEach(i => i.addEventListener('change', updateAttemptedCounts));
+
+      document.addEventListener('keydown', handleKeys);
+    }
+
+    function setupAudioPlayer() {
+      if (!audioPlayer) return;
+      audioPlayer.addEventListener('loadedmetadata', () => {
+        document.getElementById('total-duration').textContent = formatTime(audioPlayer.duration);
+        document.getElementById('progress-bar').max = audioPlayer.duration || 0;
+      });
+      audioPlayer.addEventListener('timeupdate', () => {
+        document.getElementById('current-time').textContent = formatTime(audioPlayer.currentTime);
+        document.getElementById('progress-bar').value = audioPlayer.currentTime || 0;
+      });
+      audioPlayer.addEventListener('ended', () => {
+        isPlaying = false;
+        updatePlayPauseIcon();
+      });
+      // initial src
+      setAudioForPart(1);
+    }
+
+    function setAudioForPart(part) {
+      if (!audioPlayer || !audioSourceEl) return;
+      const src = partAudio[part];
+      if (src) {
+        const wasPlaying = isPlaying;
+        audioPlayer.pause();
+        isPlaying = false;
+        updatePlayPauseIcon();
+        audioSourceEl.src = src;
+        audioPlayer.load();
+        document.getElementById('current-audio-label').textContent = "Audio: Part " + part;
+        if (wasPlaying) {
+          audioPlayer.play().catch(() => { });
+          isPlaying = true;
+          updatePlayPauseIcon();
+        }
+      }
+    }
+
+    function togglePlayPause() {
+      if (!audioPlayer) return;
+      if (isPlaying) {
+        audioPlayer.pause();
+        isPlaying = false;
+      } else {
+        audioPlayer.play().catch(() => { });
+        isPlaying = true;
+      }
+      updatePlayPauseIcon();
+    }
+    function updatePlayPauseIcon() {
+      const path = document.querySelector('#play-pause-btn svg path');
+      if (!path) return;
+      path.setAttribute('d', isPlaying ? 'M6 4h4v16H6V4zm8 0h4v16h-4V4z' : 'M8 5v14l11-7z');
+    }
+    function seekAudio(e) { if (audioPlayer) audioPlayer.currentTime = e.target.value; }
+    function changeVolume(e) { if (audioPlayer) audioPlayer.volume = e.target.value; }
+
+    function startTimer() {
+      timer = setInterval(() => {
+        timeRemaining--;
+        const m = Math.floor(timeRemaining / 60);
+        const s = timeRemaining % 60;
+        const t = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        const el = document.querySelector('.timer-display');
+        el.textContent = t;
+        if (timeRemaining <= 0) {
+          clearInterval(timer);
+          alert('Time is up! Your answers will be submitted automatically.');
+          checkAnswers();
+        }
+      }, 1000);
+    }
+
+    function loadTheme() {
+      const saved = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+
+    function switchToPart(part) {
+      if (part < 1 || part > totalParts) return;
+      for (let i = 1; i <= totalParts; i++) {
+        const node = document.getElementById(`part-${i}`);
+        if (node) node.classList.add('hidden');
+      }
+      document.getElementById(`part-${part}`).classList.remove('hidden');
+      currentPart = part;
+      // nav selection
+      document.querySelectorAll('.footer__questionNo').forEach((btn, idx) => {
+        if (idx === part - 1) btn.classList.add('selected'); else btn.classList.remove('selected');
+      });
+      // set audio
+      setAudioForPart(part);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToQuestion(n) {
+      const part = n <= 10 ? 1 : n <= 20 ? 2 : n <= 30 ? 3 : 4;
+      if (part !== currentPart) switchToPart(part);
+      setTimeout(() => {
+        const el = document.getElementById(`q${n}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.focus();
+        }
+      }, 100);
+    }
+
+    function handleKeys(e) {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); if (currentPart > 1) switchToPart(currentPart - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); if (currentPart < totalParts) switchToPart(currentPart + 1); }
+      else if (e.key === ' ') { e.preventDefault(); togglePlayPause(); }
+      else if (e.key === 'Escape') { closeModal(); }
+    }
+
+    function updateAttemptedCounts() {
+      const ranges = [
+        { start: 1, end: 10, idx: 1 },
+        { start: 11, end: 20, idx: 2 },
+        { start: 21, end: 30, idx: 3 },
+        { start: 31, end: 40, idx: 4 },
+      ];
+      ranges.forEach(({ start, end, idx }) => {
+        let attempted = 0;
+        for (let i = start; i <= end; i++) if (isAttempted(i)) attempted++;
+        const span = document.querySelector(`.footer__questionWrapper:nth-of-type(${idx}) .attemptedCount`);
+        if (span) span.textContent = `${attempted} of 10`;
+        for (let i = start; i <= end; i++) {
+          const btn = document.querySelector(`.subQuestion[onclick="goToQuestion(${i})"]`);
+          if (btn) btn.classList.toggle('active', isAttempted(i));
+        }
+      });
+    }
+    function isAttempted(n) {
+      const text = document.getElementById(`q${n}`);
+      if (text && text.value.trim() !== '') return true;
+      const radio = document.querySelector(`input[name="q${n}"]:checked`);
+      if (radio) return true;
+      return false;
+    }
+
+    // Normalization for text answers
+    function norm(s) {
+      if (Array.isArray(s)) return s.map(norm);
+      if (typeof s !== 'string') return s;
+      let x = s.trim().toUpperCase();
+      x = x.replace(/’/g, "'"); // normalize apostrophe
+      x = x.replace(/\s+/g, ' ');
+      x = x.replace(/\.$/, ''); // trailing dot
+      return x;
+    }
+    function stripPunct(s) {
+      return s.replace(/[.,]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    // Acceptable answers (arrays mean multiple allowed)
+    const correctAnswers = {
+      // Section 1
+      1: ["5TH MAY", "MAY 5TH", "5 MAY", "MAY 5"],
+      2: ["1700"],
+      3: ["CREDIT CHECK", "CREDIT-CHECK", "CREDITCHECK"],
+      4: ["KITCHEN"],
+      5: ["DISHWASHER", "DISH WASHER"],
+      6: ["GARAGE"],
+      7: ["WATER"],
+      8: ["RECYCLING"],
+      9: ["WINDOW"],
+      10: ["DRESSIER"],
+
+      // Section 2
+      11: "C",
+      12: "B",
+      13: "B",
+      14: "A",
+      15: "A",
+      16: "A",
+      17: "A",
+      18: "C",
+      19: "F",
+      20: "G",
+
+      // Section 3
+      21: "A",
+      22: "C",
+      23: "C",
+      24: "E",
+      25: "C",
+      26: "E",
+      27: "A",
+      28: "C",
+      29: "E",
+      30: ["CLOTHES", "CLOTHING"],
+
+      // Section 4
+      31: ["SUSTAINABLE"],
+      32: ["SALES"],
+      33: ["ENERGY"],
+      34: ["POTATOES"],
+      35: ["10%", "10 PERCENT", "TEN PERCENT", "10 PCT", "10 PCTS", "10 PCT."],
+      36: ["GRASS", "10%", "10 PERCENT", "TEN PERCENT"], // user provided "Grass"; transcript suggests %; we accept both
+      37: ["GRASS"], // organic grass production keeps the same
+      38: "A",
+      39: "C",
+      40: "A",
+    };
+
+    function getUserAnswer(n) {
+      const input = document.getElementById(`q${n}`);
+      if (input) return input.value.trim().toUpperCase();
+      const radio = document.querySelector(`input[name="q${n}"]:checked`);
+      if (radio) return radio.value.toUpperCase();
+      return '';
+    }
+
+    function isCorrectAnswer(user, correct) {
+      const u = norm(user);
+      if (Array.isArray(correct)) {
+        const candidates = correct.map(c => norm(c));
+        // flexible punctuation for percentages etc.
+        return candidates.some(c => stripPunct(u) === stripPunct(c));
+      }
+      const c = norm(correct);
+      return stripPunct(u) === stripPunct(c);
+    }
+
+    function checkAnswers() {
+      const results = {};
+      let totalCorrect = 0;
+      const total = 40;
+
+      for (let i = 1; i <= total; i++) {
+        const ans = getUserAnswer(i);
+        const corr = correctAnswers[i];
+        const ok = isCorrectAnswer(ans, corr);
+        results[i] = { userAnswer: ans, correctAnswer: Array.isArray(corr) ? corr[0] : corr, isCorrect: ok };
+        if (ok) totalCorrect++;
+      }
+      const band = calculateBand(totalCorrect);
+      showResults(results, totalCorrect, total, band);
+    }
+
+    function calculateBand(correctCount) {
+      const pct = (correctCount / 40) * 100;
+      if (pct >= 90) return 9.0;
+      if (pct >= 82) return 8.5;
+      if (pct >= 75) return 8.0;
+      if (pct >= 67) return 7.5;
+      if (pct >= 60) return 7.0;
+      if (pct >= 52) return 6.5;
+      if (pct >= 45) return 6.0;
+      if (pct >= 37) return 5.5;
+      if (pct >= 30) return 5.0;
+      if (pct >= 22) return 4.5;
+      if (pct >= 15) return 4.0;
+      if (pct >= 10) return 3.5;
+      return 3.0;
+    }
+
+    function showResults(results, totalCorrect, totalQuestions, bandScore) {
+      const modal = document.getElementById('result-modal');
+      const scoreSummary = document.getElementById('score-summary');
+      const resultDetails = document.getElementById('result-details');
+
+      scoreSummary.innerHTML = `
+          <div style="text-align:center;margin-bottom:.6rem">
+            <div style="font-size:2rem;color:var(--accent-color)">${bandScore}</div>
+            <div>IELTS Band Score</div>
+            <div style="margin-top:.35rem">${totalCorrect}/${totalQuestions} correct answers</div>
+          </div>
+        `;
+
+      const sections = [
+        { name: 'Section 1', start: 1, end: 10 },
+        { name: 'Section 2', start: 11, end: 20 },
+        { name: 'Section 3', start: 21, end: 30 },
+        { name: 'Section 4', start: 31, end: 40 },
+      ];
+      let html = '';
+      sections.forEach(sec => {
+        let secOk = 0;
+        let block = `<div class="result-section"><h3>${sec.name}</h3>`;
+        for (let i = sec.start; i <= sec.end; i++) {
+          const r = results[i];
+          if (r.isCorrect) secOk++;
+          block += `
+              <div class="result-item ${r.isCorrect ? 'correct' : 'incorrect'}">
+                <span>Q${i}: ${r.userAnswer || '(not answered)'}</span>
+                <span>${r.isCorrect ? '✓' : '✗ (' + r.correctAnswer + ')'}</span>
+              </div>
+            `;
+        }
+        block += `<div style="font-weight:700;margin-top:.35rem">Score: ${secOk}/10</div></div>`;
+        html += block;
+      });
+      resultDetails.innerHTML = html;
+
+      modal.style.display = 'flex';
+      if (timer) clearInterval(timer);
+
+      // Show transcripts + answer key under the test
+      const transcripts = document.getElementById('transcripts-section');
+      transcripts.style.display = 'block';
+      transcripts.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeModal() {
+      document.getElementById('result-modal').style.display = 'none';
+    }
+
+    // Utils
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Export handlers to window for inline onclick
+    window.switchToPart = switchToPart;
+    window.goToQuestion = goToQuestion;
+  </script>
+</body>
+
+</html>
